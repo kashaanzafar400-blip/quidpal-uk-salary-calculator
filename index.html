@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UK Salary Calculator 2026/27 — Take-Home Pay After Tax &amp; National Insurance | QuidPal</title>
+<meta name="description" content="Free UK salary calculator for 2026/27. Work out your take-home pay after income tax, National Insurance, pension and student loan repayments — for England, Wales, Northern Ireland and Scotland.">
+<meta name="keywords" content="UK salary calculator, take home pay calculator 2026/27, income tax calculator UK, National Insurance calculator, net salary UK, Scottish income tax calculator, student loan repayment calculator">
+<meta property="og:title" content="UK Salary Calculator 2026/27 — Take-Home Pay After Tax &amp; National Insurance">
+<meta property="og:description" content="Enter your salary and instantly see your yearly, monthly and weekly take-home pay after tax, National Insurance, pension and student loan. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kashaanzafar400-blip.github.io/quidpal-uk-salary-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kashaanzafar400-blip.github.io/quidpal-uk-salary-calculator/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"QuidPal UK Salary Calculator 2026/27","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"description":"Free UK take-home pay calculator for 2026/27 covering income tax, National Insurance, pension and student loan repayments."}
+</script>
+<style>
+:root{--ink:#14213d;--accent:#f59e0b;--accent-dark:#b45309;--bg:#f6f7fb;--card:#fff;--muted:#5b6478;--line:#e3e7f0;--good:#0f766e}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#14213d,#1d3557);color:#fff;padding:28px 20px 34px;text-align:center}
+.logo{font-size:1.6rem;font-weight:800;letter-spacing:.02em}
+.logo span{color:var(--accent)}
+header h1{font-size:clamp(1.5rem,4.5vw,2.3rem);margin:.5rem auto .4rem;max-width:760px;line-height:1.2}
+header p{margin:0 auto;max-width:640px;color:#cfd8ec}
+main{max-width:960px;margin:-18px auto 40px;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 6px 24px rgba(20,33,61,.07);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+label{display:block;font-weight:600;margin-bottom:6px}
+.hint{font-weight:400;color:var(--muted);font-size:.88rem}
+input,select{width:100%;padding:12px 14px;font-size:1.05rem;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:3px solid rgba(245,158,11,.45);border-color:var(--accent)}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:center}
+@media(max-width:640px){.results{grid-template-columns:1fr}}
+.result{background:#fff7e8;border:1.5px solid #f6d9a0;border-radius:14px;padding:16px 10px}
+.result .big{font-size:clamp(1.5rem,5vw,2rem);font-weight:800;color:var(--accent-dark)}
+.result .lbl{color:var(--muted);font-size:.9rem}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+tr.total td{font-weight:800;border-top:2px solid var(--ink);border-bottom:none;color:var(--good)}
+h2{font-size:1.3rem;margin:.2rem 0 12px}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{font-weight:600;cursor:pointer}
+details p{color:var(--muted);margin:8px 0 2px}
+.cta{text-align:center}
+.cta a{display:inline-block;background:#c00;color:#fff;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px}
+.cta a:hover{background:#a00}
+footer{text-align:center;color:var(--muted);font-size:.88rem;padding:10px 20px 40px;max-width:820px;margin:0 auto}
+.disclaimer{background:#fff7e8;border:1px solid #f6d9a0;border-radius:12px;padding:14px 16px;font-size:.92rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Quid<span>Pal</span></div>
+  <h1>UK Salary Calculator 2026/27</h1>
+  <p>See your real take-home pay after income tax, National Insurance, pension and student loan — in seconds, free, no sign-up.</p>
+</header>
+<main>
+  <section class="card" aria-label="Salary calculator">
+    <div class="grid">
+      <div>
+        <label for="salary">Annual gross salary (£)</label>
+        <input id="salary" type="number" inputmode="decimal" min="0" step="100" value="35000" aria-describedby="salary-hint">
+        <span class="hint" id="salary-hint">Your yearly pay before any deductions.</span>
+      </div>
+      <div>
+        <label for="pension">Pension contribution (% of salary)</label>
+        <input id="pension" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="5">
+        <span class="hint">Your own contribution only, taken before income tax (net-pay arrangement).</span>
+      </div>
+      <div>
+        <label for="region">Where do you live for tax?</label>
+        <select id="region">
+          <option value="ruk" selected>England, Wales or Northern Ireland</option>
+          <option value="scot">Scotland</option>
+        </select>
+      </div>
+      <div>
+        <label for="loan">Student loan</label>
+        <select id="loan">
+          <option value="none" selected>No student loan</option>
+          <option value="plan1">Plan 1 (9% over £26,900)</option>
+          <option value="plan2">Plan 2 (9% over £29,385)</option>
+          <option value="plan4">Plan 4 — Scotland (9% over £33,795)</option>
+          <option value="plan5">Plan 5 (9% over £25,000)</option>
+          <option value="pgl">Postgraduate loan (6% over £21,000)</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Your take-home pay" aria-live="polite">
+    <h2>Your take-home pay</h2>
+    <div class="results">
+      <div class="result"><div class="big" id="takeYear">£0</div><div class="lbl">per year</div></div>
+      <div class="result"><div class="big" id="takeMonth">£0</div><div class="lbl">per month</div></div>
+      <div class="result"><div class="big" id="takeWeek">£0</div><div class="lbl">per week</div></div>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Breakdown">
+    <h2>Breakdown</h2>
+    <table>
+      <thead><tr><th scope="col">Item</th><th scope="col">Per year</th><th scope="col">Per month</th></tr></thead>
+      <tbody id="breakdown"></tbody>
+    </table>
+    <p class="hint" id="effective"></p>
+  </section>
+
+  <section class="card cta">
+    <h2>UK money, explained in plain English</h2>
+    <p>QuidPal breaks down UK tax, ISAs, pensions and payslips in short, simple videos.</p>
+    <a href="https://www.youtube.com/@QuidPal" rel="noopener">Watch QuidPal on YouTube</a>
+  </section>
+
+  <section class="card" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+    <details><summary>How much tax will I pay on a £35,000 salary in 2026/27?</summary>
+      <p>With the standard £12,570 Personal Allowance and no pension or student loan, income tax on £35,000 in England, Wales or Northern Ireland is 20% of £22,430 = £4,486 a year. Employee National Insurance adds £1,794.40, leaving take-home pay of about £28,720 a year (£2,393 a month). Use the calculator above with your own figures.</p></details>
+    <details><summary>What is the Personal Allowance for 2026/27?</summary>
+      <p>The standard Personal Allowance is £12,570 — you pay no income tax on the first £12,570 of earnings. It falls by £1 for every £2 of adjusted net income over £100,000, and disappears completely at £125,140.</p></details>
+    <details><summary>What are the income tax bands in England, Wales and Northern Ireland?</summary>
+      <p>For 2026/27: 0% up to £12,570, 20% basic rate from £12,571 to £50,270, 40% higher rate from £50,271 to £125,140, and 45% additional rate above £125,140 (assuming the standard Personal Allowance).</p></details>
+    <details><summary>How is Scottish income tax different?</summary>
+      <p>Scotland has six bands for 2026/27: 19% starter (£12,571–£16,537), 20% basic (£16,538–£29,526), 21% intermediate (£29,527–£43,662), 42% higher (£43,663–£75,000), 45% advanced (£75,001–£125,140) and 48% top rate above £125,140. National Insurance is the same across the UK.</p></details>
+    <details><summary>How much National Insurance do employees pay in 2026/27?</summary>
+      <p>Most employees (category A) pay 8% on earnings between £12,570 and £50,270 a year, then 2% on earnings above £50,270. You pay nothing on the first £12,570.</p></details>
+    <details><summary>Does paying into a pension reduce my tax?</summary>
+      <p>Yes. Pension contributions taken from your pay before income tax (a net-pay arrangement) reduce the income you are taxed on, and can restore some Personal Allowance if you earn over £100,000. This calculator assumes that arrangement; salary-sacrifice pensions also save National Insurance, which is not included here.</p></details>
+    <details><summary>When do student loan repayments start in 2026/27?</summary>
+      <p>You repay 9% of earnings above your plan threshold: Plan 1 £26,900, Plan 2 £29,385, Plan 4 £33,795 and Plan 5 £25,000. Postgraduate loans are repaid at 6% above £21,000.</p></details>
+  </section>
+
+  <section class="disclaimer" aria-label="Disclaimer">
+    <strong>Estimate only — not financial advice.</strong> This calculator assumes one job, the standard Personal Allowance (tax code 1257L / S1257L), employee National Insurance category A, and a net-pay pension. It does not include benefits in kind, tax-code adjustments, Marriage Allowance, Blind Person's Allowance, salary-sacrifice National Insurance savings, or other income. Your actual payslip may differ. Rates are for the 2026/27 tax year (6 April 2026 to 5 April 2027) from GOV.UK.
+  </section>
+</main>
+<footer>
+  <p>Made by <a href="https://www.youtube.com/@QuidPal" rel="noopener">QuidPal</a> — UK personal finance in plain English. Sources: GOV.UK income tax rates and allowances, HMRC rates and thresholds for employers 2026 to 2027.</p>
+</footer>
+<script>
+"use strict";
+// 2026/27 rates verified against GOV.UK (see README for sources).
+var PERSONAL_ALLOWANCE = 12570;
+var PA_TAPER_START = 100000;
+// Taxable-income band widths (income after allowances) and rates.
+var BANDS = {
+  ruk:  [ {width:37700, rate:0.20}, {width:87440, rate:0.40}, {width:Infinity, rate:0.45} ],
+  scot: [ {width:3967, rate:0.19}, {width:12989, rate:0.20}, {width:14136, rate:0.21},
+          {width:31338, rate:0.42}, {width:62710, rate:0.45}, {width:Infinity, rate:0.48} ]
+};
+var NI = { primaryThreshold:12570, upperEarningsLimit:50270, mainRate:0.08, additionalRate:0.02 };
+var LOANS = {
+  none:{threshold:Infinity, rate:0},
+  plan1:{threshold:26900, rate:0.09},
+  plan2:{threshold:29385, rate:0.09},
+  plan4:{threshold:33795, rate:0.09},
+  plan5:{threshold:25000, rate:0.09},
+  pgl:{threshold:21000, rate:0.06}
+};
+
+function personalAllowance(adjustedNetIncome){
+  if (adjustedNetIncome <= PA_TAPER_START) return PERSONAL_ALLOWANCE;
+  return Math.max(0, PERSONAL_ALLOWANCE - Math.floor((adjustedNetIncome - PA_TAPER_START) / 2));
+}
+function incomeTax(taxableIncome, region){
+  var tax = 0, remaining = Math.max(0, taxableIncome);
+  var bands = BANDS[region];
+  for (var i = 0; i < bands.length && remaining > 0; i++){
+    var inBand = Math.min(remaining, bands[i].width);
+    tax += inBand * bands[i].rate;
+    remaining -= inBand;
+  }
+  return tax;
+}
+function nationalInsurance(gross){
+  var main = Math.max(0, Math.min(gross, NI.upperEarningsLimit) - NI.primaryThreshold) * NI.mainRate;
+  var additional = Math.max(0, gross - NI.upperEarningsLimit) * NI.additionalRate;
+  return main + additional;
+}
+function calculate(gross, pensionPct, region, loanPlan){
+  gross = Math.max(0, gross || 0);
+  var pension = gross * Math.min(100, Math.max(0, pensionPct || 0)) / 100;
+  var adjustedNet = gross - pension;
+  var allowance = personalAllowance(adjustedNet);
+  var tax = incomeTax(adjustedNet - allowance, region);
+  var ni = nationalInsurance(gross);
+  var loan = LOANS[loanPlan] || LOANS.none;
+  var studentLoan = Math.max(0, gross - loan.threshold) * loan.rate;
+  var takeHome = gross - pension - tax - ni - studentLoan;
+  return { gross:gross, pension:pension, allowance:allowance, tax:tax, ni:ni,
+           studentLoan:studentLoan, takeHome:takeHome,
+           effectiveRate: gross > 0 ? (tax + ni + studentLoan) / gross * 100 : 0 };
+}
+
+var fmt = new Intl.NumberFormat("en-GB",{style:"currency",currency:"GBP",maximumFractionDigits:0});
+var fmt2 = new Intl.NumberFormat("en-GB",{style:"currency",currency:"GBP",minimumFractionDigits:2,maximumFractionDigits:2});
+function row(label, yearly, cls){
+  return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + label + '</td><td>' +
+    fmt2.format(yearly) + '</td><td>' + fmt2.format(yearly / 12) + '</td></tr>';
+}
+function update(){
+  var r = calculate(
+    parseFloat(document.getElementById("salary").value),
+    parseFloat(document.getElementById("pension").value),
+    document.getElementById("region").value,
+    document.getElementById("loan").value
+  );
+  document.getElementById("takeYear").textContent = fmt.format(r.takeHome);
+  document.getElementById("takeMonth").textContent = fmt.format(r.takeHome / 12);
+  document.getElementById("takeWeek").textContent = fmt.format(r.takeHome / 52);
+  var html = row("Gross salary", r.gross)
+    + row("Income tax", -r.tax)
+    + row("National Insurance", -r.ni);
+  if (r.pension > 0) html += row("Pension contribution", -r.pension);
+  if (r.studentLoan > 0) html += row("Student loan repayment", -r.studentLoan);
+  html += row("Take-home pay", r.takeHome, "total");
+  document.getElementById("breakdown").innerHTML = html;
+  document.getElementById("effective").textContent =
+    "Personal Allowance used: " + fmt.format(r.allowance) +
+    ". Tax, National Insurance and student loan together take " +
+    r.effectiveRate.toFixed(1) + "% of your gross salary.";
+}
+["salary","pension","region","loan"].forEach(function(id){
+  document.getElementById(id).addEventListener("input", update);
+});
+update();
+</script>
+</body>
+</html>
